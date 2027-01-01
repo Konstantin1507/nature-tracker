@@ -1,35 +1,39 @@
-This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
+# Nature Tracker mobile instructions
 
-## Expo has changed — do not trust your training data
+Follow the [root instructions](../AGENTS.md). Use the [decision log](../docs/DECISIONS.md) to determine what is approved and the [technical stack](../docs/TECH_STACK.md) for implementation context. Report conflicts before significant changes. Expo tooling guidance below applies within the authorized task and project decisions.
 
-Expo ships breaking changes every SDK release. APIs you remember are likely renamed, moved, or removed. Before writing any code that touches an Expo SDK, Expo Services, or React Native API:
+## Architecture
+
+- **Accepted (D-017–D-020, D-024).** Use Expo, React Native, React, TypeScript and npm. Develop and test on Android first while preserving iOS compatibility. Use [React Navigation](https://reactnavigation.org/docs/getting-started/) for navigation (D-018). Screen organization remains open.
+- **Accepted data ownership (D-015, D-019, D-024, D-034).** Keep SQLite authoritative for saved records, Redux Toolkit for shared operational state and React hooks for local UI state. Preserve offline capture and original user geometry independently of provider caches.
+- **Provisional (D-021).** Validate Expo Development Builds and Continuous Native Generation (Prebuild) on Android. When using CNG, configure native behavior through `app.json` and config plugins. Do not hand-edit generated `ios/` or `android/` directories.
+- **Proposals (D-022, D-028).** MapLibre React Native, OpenFreeMap and Expo location libraries still require evaluation and approval. Verify actual dependencies before assuming a library is available.
+
+## Task scope and verification
+
+- **Read-only reviews.** Inspect existing files and report findings. Skip setup, downloads, installs, builds, device launches and implementation checks, including the managed smoke check.
+- **Documentation-only changes.** Check the affected text, links and diff. App checks are unnecessary for documentation alone.
+- **App implementation.** Run relevant tests, `npx @expo/agent-cli typecheck` and `npx @expo/agent-cli lint`. Follow the managed smoke instructions for the target platform, starting with Android. Report skipped or blocked checks and distinguish simulator results from real-device verification.
+
+## SDK compatibility and development
+
+Before writing code that uses Expo SDK, Expo Services or React Native APIs, verify the API against the project's SDK version.
 
 1. Run `npx @expo/agent-cli docs:search <query>`.
 2. If the CLI can't find docs for this SDK, use the major version of `expo` in `package.json` to fetch `https://docs.expo.dev/versions/v<major>.0.0/`.
 3. For anything else, fetch https://docs.expo.dev/llms.txt — an index of all Expo docs with corrections to common LLM misconceptions. Follow its links to the specific page you need; never answer from memory.
 
-## Navigation & Routing
+Evaluate dependencies under the root instructions and obtain approval before adding significant dependencies. Prefer compatible Expo modules where they fit accepted decisions. For authorized installations, use `npx @expo/agent-cli install <package>` with the project's npm workflow. Run `npx @expo/agent-cli status` afterward to check whether Expo Go supports the native modules or a development build is needed.
 
-- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
-- Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
-- Docs: https://docs.expo.dev/router/introduction.md
+## Optional Expo services and costs
 
-## Expo Services
+Cloud builds (`eas build`), store submissions (`eas submit`) and over-the-air updates (`eas update`) are optional. Obtain explicit owner approval for the specific operation before using it. Approval for a development build alone does not authorize a cloud build. For approved operations, see the [EAS documentation](https://docs.expo.dev/eas/index.md) and use `npx eas-cli@latest <command>`.
 
-- Use Expo Build (`eas build`, formerly EAS Build) to build and sign the app in the cloud without local Xcode or Android Studio.
-- Use Expo Submit (`eas submit`, formerly EAS Submit) to submit builds to the app stores.
-- Use Expo Update (`eas update`, formerly EAS Update) to ship over-the-air updates.
+Follow D-033. Verify licensing, attribution, offline and caching rights, quotas, pricing and spending controls before adopting a service. Keep v0.1 and the free tier independent of paid APIs. Prevent automatic charges and paid fallback. Preserve offline capture when providers fail or quotas run out.
 
-Run EAS CLI as `bunx eas-cli <command>` in Bun projects or `npx eas-cli@latest <command>` otherwise. Use that form wherever the docs show `eas <command>`.
-Docs: https://docs.expo.dev/eas/index.md
+## Generated instructions
 
-## Rules
-
-- If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
-- Expo Go only includes its bundled native modules. After adding a library, run `npx @expo/agent-cli status` to learn whether the app is compatible with Expo Go or needs a development build.
-- Install packages with `npx @expo/agent-cli install <package>`, never with npm, yarn, pnpm, or bun add. It resolves SDK-compatible versions.
-- Before you declare a task done, run `npx @expo/agent-cli typecheck` and `npx @expo/agent-cli lint`.
-- Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies.
+Keep project rules outside the managed markers. `agents:setup` overwrites the enclosed content and `skills:sync` refreshes the package skills index. Obtain approval before editing or regenerating managed content. Review the resulting diff for conflicts with project decisions and task scope.
 
 <!-- BEGIN EXPO AGENT CLI MANAGED BLOCK -->
 <!-- Generated by `npx @expo/agent-cli agents:setup`. Everything inside the markers is overwritten on the next run. -->
