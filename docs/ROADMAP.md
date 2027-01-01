@@ -30,6 +30,8 @@ Create and view independent Places. Record and review multiple Visits per Place 
 
 **Exit criteria** — A user can save a Place before visiting, review repeat Visits after an offline restart and continue capture beyond map coverage.
 
+Include basic onboarding, contextual help and offline instructions alongside core screens. Evaluate quick Place/Visit capture with minimal required input and realistic outdoor use (D-038–D-039). Defer advanced tutorials and voice-assisted capture.
+
 ## 4. Field validation
 
 Run the [proposed field checks](MVP_SCOPE.md#proposed-field-checks) on agreed real devices. Test permissions, battery use, performance and outdoor usability. Investigate data loss, tune performance and fix critical failures.

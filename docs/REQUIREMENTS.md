@@ -22,6 +22,11 @@ Keep provider integration replaceable. Separate user geography from licensed map
 
 Support basic creation, offline persistence and display of points, lines and polygons (D-034). Nested and overlapping polygons must remain independent. Exact drawing and validation behavior is open. D-023 missing-coverage offers remain required for Places; coverage sampling for extended geometry needs design.
 
+### Field usability and guidance
+
+- Provide skippable onboarding, contextual first-use hints and basic offline help; allow disabling and replaying guidance. Keep content localizable and non-blocking (D-038).
+- Aim for typical Place and Visit creation in two or three taps without mandatory text where practical. Use appropriate defaults, recent choices and activity context; allow later detail entry. Never fabricate missing coordinates or other facts (D-039).
+
 ## Pending product decisions
 
 ### Proposed download workflow
@@ -67,6 +72,8 @@ These descriptions preserve product goals and options outside the approved basel
 - Support a configurable historical weather window before a visit. The initial suggestion is 7–10 days.
 - Link original photos, video and audio to Trips, Places, Tracks or Observations as appropriate. Keep recordings separate from searchable transcripts. See [media storage proposals](TECH_STACK.md#proposed-media-architecture).
 - Search transcripts by keyword, extract keywords and structured fields, and consider classifying observations by subject such as mushrooms, fishing, weather or terrain. Support semantic search and AI-assisted comparisons. Keep generated metadata distinguishable from user facts and never overwrite originals.
+
+- Future voice-assisted quick capture may create or enrich multiple candidate records from one note. Preserve original audio and capture-time metadata, support multilingual transcription and deferred processing, and allow review/correction before committing inferred facts. Prefer feasible local processing under D-033; never invent missing values (D-039).
 
 ### Exchange, continuity and privacy
 

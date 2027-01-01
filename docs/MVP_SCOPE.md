@@ -8,6 +8,8 @@ Initialize the app, show a map and current GPS position, download and view offli
 
 D-034 extends the baseline to creation, persistence and display of points, lines and polygons, including nested and overlapping polygons. Basic drawing is required; advanced editing is deferred. Exact UX and geometry validation remain open.
 
+D-038 and D-039 add basic onboarding, contextual hints, offline help and quick capture for Places and Visits. Guidance can be skipped, disabled and replayed. Aim for two or three taps for typical simple records; geometry drawing and permission flows may require more. Advanced tutorials, voice-assisted capture, events and observations remain outside the baseline.
+
 ## Proposed field checks
 
 These checks await review. They describe ways to evaluate the baseline without adding mandatory features.

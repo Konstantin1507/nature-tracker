@@ -151,6 +151,12 @@ All entries below are dated 2027-01-01. Acceptance of an architectural direction
 ### D-037 — Codex collaboration
 **Accepted direction.** Use Codex for bounded tasks, reviews, prototypes and tests under AGENTS.md. Owner approves significant architecture and scope changes. Align nested instructions before implementation. Git commits and pushes require explicit approval.
 
+### D-038 — User onboarding, tutorials and contextual help
+**Accepted.** Include brief skippable onboarding, first-use contextual hints and basic offline help in v0.1. Allow users to disable and replay guidance. Localize instructional content and keep it non-blocking. Defer advanced interactive tutorials, video and AI assistance. Exact UI and implementation remain open.
+
+### D-039 — Quick capture and voice-assisted data entry
+**Accepted.** Aim for typical Place and Visit capture in two or three taps, offline, without mandatory text where practical. Support sensible defaults, recent selections and activity context; allow later detail entry. Treat the tap count as a UX target, not a universal constraint for drawing or permission flows. Future events and observations should follow the same principle. Extend D-010 and D-032 with voice-assisted creation and enrichment: preserve original audio and capture-time location/time, transcribe and extract candidate structured records, support multiple records from one note, and allow review and correction before committing inferred facts. Do not invent missing values. Support multilingual input, deferred processing and local-first evaluation under D-033. Voice capture and processing remain beyond v0.1; technology choices are open.
+
 ## Decision template
 
 ### D-XXX — Short title

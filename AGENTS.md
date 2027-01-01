@@ -69,6 +69,10 @@ Prefer official documentation and primary sources.
 - Evaluate dependencies before introducing them.
 - Consider Android and iOS compatibility.
 
+## Field usability
+
+Follow D-038 and D-039. Keep common capture actions fast, offline and non-blocking; avoid mandatory optional fields. Provide localizable, skippable and replayable guidance. Do not introduce voice processing into v0.1. Future transcription and extraction must preserve originals and capture-time metadata, distinguish inferred data and require review before committing inferred facts.
+
 ## Code quality
 
 - Prefer readable, explicit code.
