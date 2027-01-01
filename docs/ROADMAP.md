@@ -1,71 +1,45 @@
-# MVP Tracker — Roadmap
+# Nature Tracker — Roadmap
 
-**Status:** Indicative roadmap  
-**Last updated:** 2026-12-30
+**March 31, 2027** is the development target for a field-testable v0.1. Timing depends on device testing and offline map feasibility. Android-first is proposed. Android and iOS remain product targets.
 
-The roadmap is milestone-based rather than a fixed delivery promise. The previously discussed summer 2027 field test is an aspiration.
+The milestones and exit criteria below are proposed planning checkpoints. Later release work does not gate initial implementation. The earlier 4–6 month estimate assumed part-time development and learning alongside implementation. It is historical context only.
 
-## Phase 0 — Discovery and requirements
-- Consolidate product vision and requirements.
-- Confirm MVP boundaries.
-- Identify open questions and risks.
-- Define initial user journeys.
+## 0. Discovery to implementation — current transition
 
-**Exit criteria:** Requirements and MVP scope reviewed and approved.
+Repository setup, GitHub connection and initial documentation are complete. Review the [scope](MVP_SCOPE.md), outline user journeys and identify questions that affect the first field test.
 
-## Phase 1 — Technical discovery and architecture
-- Compare React Native / Expo options and native capabilities needed for background GPS.
-- Evaluate map providers and offline-map options.
-- Design core data model and local persistence.
-- Decide synchronization and backup approach.
-- Create repository and development workflow.
-- Prototype location capture and background tracking early.
+**Exit criteria** — The initial workflow is understood, open questions are recorded and approval to begin implementation is granted.
 
-**Exit criteria:** Architecture decision record and small technical proofs for high-risk capabilities.
+## 1. Technical validation
 
-## Phase 2 — Foundation
-- Initialize mobile app and backend (if cloud backend is in MVP).
-- Configure environments, linting, formatting, tests, and CI.
-- Implement local data storage and core domain models.
-- Implement basic navigation and map screen.
+Set up the development environment and workflow. Evaluate the mobile stack, development builds, local persistence and testing approach. Check provider terms before prototyping offline downloads. Validate GPS permissions, offline rendering and restart persistence on devices.
 
-**Exit criteria:** App runs on Android and iOS development environments with basic data persistence.
+**Exit criteria** — Record architecture choices, prototype results and remaining risks for review.
 
-## Phase 3 — Core field workflow
-- Standalone points and observations.
-- Activities/trips.
-- Photo attachments.
-- Map display.
-- GPS track recording and waypoint creation.
-- Vehicle point and return direction/distance.
+## 2. Application foundation
 
-**Exit criteria:** A complete basic outing can be recorded and reviewed.
+Initialize the app and basic screen navigation. Establish shared local storage, map display, current location, area downloads and offline viewing. Introduce linting, formatting, automated tests and continuous integration (CI) incrementally.
 
-## Phase 4 — Reliability and weather
-- Offline behavior and recovery.
-- Battery/performance tuning.
-- Weather integration.
-- Error handling and data validation.
-- Device testing in real outdoor conditions.
+**Exit criteria** — A reproducible development build on the initial platform displays location and downloaded maps offline. Basic persistence and automated checks run.
 
-**Exit criteria:** Reliable field test with documented limitations.
+## 3. Field workflow
 
-## Phase 5 — Field testing and release preparation
-- Test on Android and iOS devices.
-- Fix critical bugs.
-- Verify backup/export and privacy behavior.
-- Prepare release builds and user documentation.
+Create and view independent Places. Record and review multiple Visits per Place across activities. Add input validation, error handling and tests for interrupted operations and unavailable connectivity.
 
-**Exit criteria:** First usable field-test release.
+**Exit criteria** — A user can save a Place before visiting, review repeat Visits after an offline restart and continue capture beyond map coverage.
 
-## Later roadmap
-- GPX/KML import/export.
-- Lines and polygons UI.
-- Historical weather.
-- Voice notes and transcription.
-- Search and AI analysis.
-- More activity types and access modes.
+## 4. Field validation
 
-## Schedule note
+Run the [proposed field checks](MVP_SCOPE.md#proposed-field-checks) on agreed real devices. Test permissions, battery use, performance and outdoor usability. Investigate data loss, tune performance and fix critical failures.
 
-A rough 4–6 month estimate was discussed for a first release, assuming part-time development and learning alongside implementation. This is a planning guess, not a commitment. Scope, platform constraints, and available time may change it.
+**Exit criteria** — Review field results and document limitations for the first field-test build. First-test platform coverage remains open.
+
+## 5. Broader release preparation
+
+Validate the core workflow on both Android and iOS. Verify privacy, backup and restore behavior and any supported export formats. Prepare release builds and end-user documentation.
+
+**Exit criteria** — Review both platforms, recovery and export results, known limitations, release builds and user guidance before wider distribution.
+
+## Later capabilities
+
+Revisit [pending and future requirements](REQUIREMENTS.md) before scheduling features. Prototype background GPS before committing to tracking behavior. Evaluate migration and conflict handling before introducing cloud services.

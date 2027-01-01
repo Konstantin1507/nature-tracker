@@ -1,47 +1,21 @@
-# MVP Tracker — Development Status
+# Nature Tracker — Development status
 
-**Last updated:** 2026-12-30  
-**Current phase:** Discovery / requirements
+**Updated 2027-01-01** · Transition from discovery and requirements into initial implementation.
 
-## Current state
+The Git repository is initialized and connected to GitHub. Initial documentation is complete. The mobile and backend directories are empty. No application functionality or technical prototypes have been implemented.
 
-The project is in the product discovery stage. The initial concept and several important requirements have been discussed, but requirements, MVP boundaries, and technical architecture have not yet been formally approved.
+The first field-testable v0.1 is targeted for **March 31, 2027**. This is a planning target with no release guarantee. Android and iOS remain in scope for the product. Android-first development is proposed. First-test platform coverage remains open.
 
-## Completed in discussion
+## Next steps
 
-- [x] Chosen Android and iOS as target platforms.
-- [x] Chosen personal-first product direction with potential broader release.
-- [x] Established outdoor use cases: mushrooms, fishing, hiking, nature observations.
-- [x] Agreed that standalone points/observations must be possible.
-- [x] Identified points, lines, and polygons as geographic object types.
-- [x] Discussed optional GPS track recording.
-- [x] Discussed adding waypoints during route recording.
-- [x] Identified battery-saving and accurate GPS modes.
-- [x] Identified vehicle parking point and return navigation.
-- [x] Identified separate access points and destinations.
-- [x] Discussed GPX/KML import/export.
-- [x] Discussed weather history, media, voice notes, transcription, and AI analysis.
-- [x] Established offline-first and battery-conscious principles.
+1. Review [v0.1 boundaries](MVP_SCOPE.md), confirm the first field workflow and resolve scope questions that affect it.
+2. After approval to begin implementation, validate map downloads, licensing, location permissions and restart persistence on devices.
+3. Record stack choices and refine acceptance checks using prototype results.
 
-## Not done yet
+Track milestones here. Keep proposed work separate from completed work.
 
-- [ ] Review and approve `PROJECT_OVERVIEW.md`.
-- [ ] Review and approve `REQUIREMENTS.md`.
-- [ ] Agree on the actual MVP scope.
-- [ ] Prioritize open questions.
-- [ ] Define initial user journeys.
-- [ ] Evaluate technical risks with prototypes.
-- [ ] Approve architecture and stack.
-- [ ] Create source-code repository.
+## Review checklist
 
-## Next actions
-
-1. Review this documentation package.
-2. Correct omissions and misunderstandings.
-3. Agree which features are truly required for the first release.
-4. Create user journeys and acceptance criteria.
-5. Start technical discovery only after scope is sufficiently clear.
-
-## Working rule
-
-Update this file when a meaningful milestone is completed. Keep it concise and factual; do not treat an idea as implemented merely because it has been discussed.
+- [ ] Review the overview and confirm requirements approval, including which acceptance checks remain proposals.
+- [ ] Prepare user journeys for map download, saving an unvisited Place and recording repeat Visits offline.
+- [ ] Review architecture and technology candidates against prototype evidence before approving implementation choices.

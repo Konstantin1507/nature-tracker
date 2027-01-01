@@ -1,11 +1,14 @@
-# MVP Tracker — Decision Log
+# Nature Tracker — Decision Log
 
-**Status:** Initial log  
-**Last updated:** 2026-12-30
+**Status:** Historical decisions and current amendments
+
+**Last updated:** 2027-01-01
 
 Record confirmed decisions separately from proposals. Add new entries when a decision is made.
 
-## Confirmed decisions
+## Original decisions
+
+Read these entries with D-012 through D-016 below. Product direction does not imply v0.1 inclusion.
 
 ### D-001 — Target platforms
 **Decision:** Android and iOS.  
@@ -56,12 +59,30 @@ Record confirmed decisions separately from proposals. Add new entries when a dec
 **Decision:** Offline operation and battery-conscious GPS behavior are core product principles.  
 **Date:** 2026-12-30
 
+## Amendments and new decisions — 2027-01-01
+
+### D-012 — Identity and milestone
+**Accepted.** Nature Tracker is a working name. March 31, 2027 replaces the proposed summer 2027 first field test as a development target only. D-001 and D-002 stand. Android-first sequencing is proposed.
+
+### D-013 — Shared application and data
+**Accepted.** One app and a shared data store serve all activity types. Share maps, location, persistence and geographic records. Add specialized forms, fields, filters and analytics incrementally.
+
+### D-014 — Places and Visits
+**Accepted.** D-003 remains valid. This amendment changes only the timing of Observation implementation. A Place exists independently of trips and Visits. Each Visit records an actual visit to one Place. A Place supports zero or more Visits with potentially different activity types. Implement Observations after v0.1 with the ability to stand alone. Preserve the possibility of provenance and outings spanning multiple Places and Visits. Entity design remains open.
+
+### D-015 — Local operation and provider independence
+**Accepted.** Extends D-004 and D-011. Require offline map downloads and viewing, current GPS location, local capture and restart persistence. Keep map integrations replaceable and user geography independent of provider caches. Respect provider terms. Plan no separate backend for v0.1. Defer authentication, cloud sync and multi-device support. Preserve originals and keep future migration and sync possible.
+
+### D-016 — First field-test boundaries
+**Confirmed scope.** The [v0.1 baseline](MVP_SCOPE.md) replaces the initial MVP proposal. It covers app initialization, GPS location, maps including offline downloads and viewing, Places, Visits and local persistence across restarts. D-014 and D-015 identify confirmed deferrals.
+
+**Proposed scheduling.** Consider GPX/KML (D-009), voice, transcription and AI (D-010) after v0.1. Timing remains open. D-005 through D-008 remain product goals with first-release coverage unresolved. D-006 still requires technical validation. Field checks and roadmap milestones are proposals. The [technology candidates](TECH_STACK.md) remain unapproved.
+
 ## Proposals requiring approval
 
-- Proposed domain concepts: Activity, Feature/Place, Observation, Track, Access Point, Vehicle Point.
-- Proposed initial MVP scope in `MVP_SCOPE.md`.
-- Proposed technical stack in `TECH_STACK.md`.
-- Proposed first field-test target: summer 2027.
+- Android-first sequencing, React Native, Expo, TypeScript and SQLite.
+- Detailed offline map workflow and file-based media architecture.
+- Detailed domain design, including how outings relate to activity types.
 
 ## Decision template
 

@@ -1,55 +1,36 @@
-# MVP Tracker — Project Overview
+# Nature Tracker — Project overview
 
-**Status:** Initial project brief  
-**Last updated:** 2026-12-30
+Nature Tracker is a working name, with commercial branding undecided. The first user is the project owner. Real outdoor use will guide development and a possible wider release.
 
-## 1. Product concept
+## One outdoor journal
 
-MVP Tracker is a mobile outdoor journal and mapping tool for recording activities, places, routes, and observations in nature.
+Use one Android and iOS application for winter and summer fishing, mushroom foraging, hiking, and general nature exploration. All activities share maps, location services, persistence, and geographic records in the same database. Add specialized forms, fields, filters, and analytics as needs emerge.
 
-The initial personal use cases are:
-- Mushroom foraging
-- Fishing (winter and summer)
-- Hiking and outdoor trips
-- General nature observations
+## Outdoor scenarios
 
-The longer-term ambition is to evolve the personal tool into a product that can serve other users.
+A friend suggests a lakeshore. Save it as a **Place** before ever going there. Later, record a fishing **Visit** and then a hiking **Visit** at the same Place. The first activity never limits later uses.
 
-## 2. Product direction
+On a fishing trip, park away from the lake, walk to a launch and continue by boat. A future Trip could record how each Place was reached. On return, find the launch first, then the parked vehicle. These navigation features remain outside the confirmed baseline.
 
-- **Platforms:** Android and iOS.
-- **Initial audience:** The project owner as the first real-world user.
-- **Long-term direction:** A reusable product for a wider audience.
-- **Development approach:** Build incrementally, learn through implementation, and validate features in real outdoor conditions.
-- **Target discussed:** A first field-testable version around summer 2027. This is an aspiration, not a committed release date.
+A forager could later record an optional Track, add Observations along the way and compare finds with earlier Visits and weather. Configurable GPS sampling and background activity would help conserve battery during long outings.
 
-## 3. Core idea
+## Domain glossary
 
-The app should do more than record where a user went. It should preserve useful context about each place and visit:
-- Where it happened
-- When it happened and for how long
-- Weather conditions, including relevant historical weather
-- What the user observed
-- Photos, videos, audio, and notes
-- How the user reached the place
-- How the user can return to a parked vehicle or another access point
+- A **Place** is an independent geographic location with zero or more Visits. Allow future provenance for information from people, external sources, or personal hypotheses.
+- A **Visit** records an actual visit to a Place. Activity types may differ between Visits.
+- An **Activity / Trip** is an outing that may span several Places and Visits. Its relationship to an activity type needs design.
+- An **Observation** is a future record of something noticed in nature. Implementation is deferred beyond v0.1.
+- A **Track** is a time-ordered sequence of GPS positions recorded during movement.
+- A **Vehicle point** marks where a vehicle was parked.
+- An **Access point** marks entry to or exit from an area, such as a boat launch.
+- A **Destination** is the intended endpoint of a journey, which may differ from both the access point and parking location.
 
-## 4. Key product principles
+These concepts leave fields, enumerations, and SQL schema open.
 
-1. **Offline-first:** Core recording must work without an internet connection; data can sync when connectivity returns.
-2. **Battery-conscious:** GPS and background activity must be configurable and efficient.
-3. **Independent records:** A point or observation can exist without being attached to a trip.
-4. **Extensible activity types:** The design should allow new outdoor activities without redesigning the whole product.
-5. **Preserve original data:** Original audio and user-entered content should remain available even when AI-generated transcription or analysis is added.
-6. **Practical before clever:** Prioritize reliable field use over unnecessary complexity.
+## Field use
 
-## 5. Main concepts (initial, not final database schema)
+Keep the initial experience simple. Download maps before an outing, use GPS and save records offline, and reopen them after a restart. Minimize battery use, preserve original data, and avoid provider dependence wherever practical. Extend common services incrementally.
 
-- **Activity / Trip:** An outing such as a fishing trip, hike, or mushroom-foraging session.
-- **Place / Feature:** A geographic object such as a point, line, or polygon, with descriptive attributes.
-- **Observation:** Something noticed or recorded at a place or during an activity.
-- **Track:** A time-ordered series of GPS positions recorded during movement.
-- **Access point:** A place where the user enters or leaves an area.
-- **Vehicle point:** The saved parking location used for return navigation.
+Longer-term context includes time and duration, weather history, notes, media, and time-ordered GPS tracks. A parked vehicle may be far from the access point where a user enters an area, and both may differ from the destination.
 
-These concepts need refinement during requirements and architecture work.
+See [MVP scope](MVP_SCOPE.md) for the first field test and [Roadmap](ROADMAP.md) for sequencing.

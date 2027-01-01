@@ -1,64 +1,48 @@
-# MVP Tracker — Technical Stack
+# Nature Tracker — Technical stack
 
-**Status:** Candidate stack, not yet approved  
-**Last updated:** 2026-12-30
+## Confirmed architectural constraints
 
-## Product platforms
-- Android
-- iOS
+- Use one mobile app and shared local persistence across activity types. Keep core capture offline and saved data available after restart.
+- Keep domain logic independent of map providers. Separate user coordinates, Places, tracks and polygons from provider-specific map storage. Honor licensing, download limits and offline storage rules.
+- Require offline downloads and viewing in v0.1. Support future provider changes, base-map switching and optional satellite, terrain and other layers where available.
+- Preserve original user data independently of external services wherever practical. Leave room for migration and future sync without building server infrastructure now.
+- Separate geometry from descriptive properties and Observation content. Allow points, lines and polygons without requiring editing tools in v0.1.
+- Preserve original media and user facts separately from derived content. Leave room for historical weather with source and timestamp and separately identifiable AI-generated metadata.
+- Keep GPS use battery-conscious.
 
-## Candidate technologies
-The following are initial candidates based on the project's learning goals and existing familiarity. They still need technical evaluation.
+## Proposed implementation
 
-| Area | Candidate | Notes |
-|---|---|---|
-| Mobile app | React Native + Expo | Verify background GPS, native modules, maps, and offline requirements against the selected Expo/RN versions. |
-| Language | TypeScript | Shared types and stronger maintainability. |
-| Backend | Node.js + Express | Candidate API service. |
-| Database | MongoDB | Geospatial queries and document-oriented records are relevant. |
-| Cache / jobs | Redis | Optional; introduce only when justified. |
-| Containers | Docker | Local development and backend services. |
-| Testing | Jest / Supertest; React Native testing tools | Exact tooling to be selected. |
-| Geographic interchange | GeoJSON, GPX, KML | Different roles: internal geometry and exchange formats. |
+| Area | Candidate and evaluation |
+|---|---|
+| Mobile | React Native, Expo and TypeScript. Evaluate native integrations incrementally. Prefer established compatible libraries before custom native modules. |
+| Local data | SQLite shared across activities. Validate offline writes and restart persistence. No schema, fields or enumeration strategy selected. |
+| Geographic model | Consider GeoJSON Point, LineString and Polygon, with MultiPoint, MultiLineString and MultiPolygon where useful. |
+| Future tracking | Preserve time-ordered position samples independently of any rendered line. |
+| Integration | Keep domain models independent of UI and isolate replaceable services behind interfaces. |
 
-## Architecture principles
+## Proposed media architecture
 
-1. Prefer local-first capture for field reliability.
-2. Keep domain models independent of UI components.
-3. Separate geometry from feature properties and observation content.
-4. Treat GPS track points as time-series data, not merely a static line.
-5. Preserve original media and source data.
-6. Make external integrations replaceable behind service interfaces.
-7. Avoid adding infrastructure (Redis, queues, cloud services) before there is a clear need.
-8. Validate background location and offline maps with prototypes before committing to implementation details.
+If attachments are included, normally keep original photos, videos and audio in file storage. Store metadata and entity relationships in the database instead of media BLOBs. Future cloud object storage is optional. Keep voice recordings and generated transcripts separate. AI must never overwrite originals.
 
-## Geographic data
+## Server options
 
-GeoJSON is a strong candidate for representing:
-- `Point`
-- `LineString`
-- `Polygon`
-- Multi-geometries where needed
+No separate backend is planned for v0.1. Defer authentication, cloud sync and multi-device support. PostgreSQL with PostGIS may be evaluated for future geographic queries. Earlier candidates such as Node.js, Express, MongoDB, Redis and Docker are not required for v0.1.
 
-MongoDB geospatial indexes and operators may be suitable for spatial searches. The exact schema and indexing strategy must be designed and tested.
+## Historical alternatives
 
-## Key technical risks to investigate early
+The earlier server proposal paired Node.js and Express with MongoDB for document storage and geospatial indexes. Redis was optional for caching or jobs and Docker was considered for local services. Jest, Supertest and React Native testing tools were candidates for automated testing. None is required. Introduce queues, caches or cloud infrastructure only when justified.
 
-- Background GPS behavior and permissions on Android and iOS.
-- Battery consumption and configurable sampling.
-- Offline map tile storage, licensing, and provider terms.
-- Local database choice and data migration strategy.
-- Media storage and backup.
-- Synchronization conflicts and duplicate prevention.
-- GPS accuracy and compass availability.
-- GPX/KML compatibility and metadata preservation.
+## Open technical decisions and risks
 
-## Decisions still open
+### Initial field workflow
 
-- Expo managed/prebuild/bare approach.
-- Map provider and offline map strategy.
-- Local database.
-- Backend hosting and authentication.
-- Cloud media storage.
-- Sync protocol and conflict resolution.
-- Whether Redis is needed in the first backend version.
+- Compare map providers and rendering libraries for permitted downloads, offline storage limits, detail levels and size estimates. Test offline rendering and behavior outside coverage.
+- Evaluate Expo workflow options (managed, prebuild or bare), development build configuration, testing infrastructure and device coverage.
+- Validate Android and iOS location permissions, GPS accuracy and battery use on devices. Platform sequencing remains open.
+- Choose the local persistence library, SQL schema, migration strategy, backup and recovery approach. Test interrupted writes and restart behavior before relying on the storage design.
+
+### Conditional and future investigations
+
+- Before committing to background tracking, prototype screen-off operation, platform permission limits, configurable sampling intervals, accuracy versus power use and recovery after interruption or reboot.
+- For return guidance, check compass availability and poor GPS accuracy. For interchange, test GPX/KML compatibility and waypoint metadata preservation.
+- Before introducing remote storage, evaluate hosting, authentication, media backup, sync protocol, conflict resolution and duplicate prevention.

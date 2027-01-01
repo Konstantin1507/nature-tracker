@@ -1,65 +1,46 @@
-# MVP Tracker — MVP Scope
+# Nature Tracker — v0.1 field-test scope
 
-**Status:** Draft proposal; requires user approval  
-**Last updated:** 2026-12-30
+Target March 31, 2027 for a first field test. This is a development target, not a release commitment. Android-first is proposed for the Android and iOS product.
 
-This document separates a realistic first release from the broader product vision. It is not a final commitment.
+## Confirmed v0.1 requirements
 
-## Proposed MVP objective
+Initialize the app, show a map and current GPS position, download and view offline maps, create and view Places, and record and review Visits. Display saved Places and GPS position on offline maps. GPS and local capture must work beyond downloaded coverage. Preserve saved records locally across restarts.
 
-Deliver a reliable Android and iOS app that lets the user save outdoor places and observations, record an optional GPS outing, understand the basic weather context, and find the way back to a saved vehicle location.
+## Proposed field checks
 
-## Proposed MVP features
+These checks await review. They describe ways to evaluate the baseline without adding mandatory features.
 
-### Must-have candidates
-- Create and manage standalone points/observations.
-- Create basic activities/trips.
-- Capture date, time, coordinates, description, and photos.
-- Display saved points on a map.
-- Optional GPS track recording with start/pause/resume/stop.
-- Add waypoints during track recording.
-- Save a vehicle location and show direction/distance back to it.
-- Basic current weather context when internet is available.
-- Local/offline persistence for core records and GPS recording.
-- Basic browsing/history of saved records.
-- Android and iOS support.
 
-### Important design provisions, implementation may follow later
-- Geometry model capable of points, lines, and polygons.
-- Clear separation of Activity, Place/Feature, Observation, Track, Vehicle Point, and Access Point.
-- Extensible activity categories.
-- Media attachments that can later include audio and video.
-- Data model that can accommodate historical weather and AI-generated metadata.
+1. Initialize and launch the app. Display a map and the current GPS location with permission and a fix.
+2. Download a map area while online. Disconnect and verify that the downloaded map, current location and saved Places display. The detailed [download workflow](REQUIREMENTS.md#proposed-download-workflow) is proposed.
+3. Create and view a Place offline without a Visit or Trip.
+4. Record and review multiple Visits at that Place. Confirm that different activities can share it.
+5. Restart offline and reopen the downloaded area, Places and Visits. Verify that saved data survives.
+6. Leave downloaded coverage and verify that GPS and local capture still work without a base map.
+7. Interrupt the app during a field session and reopen it offline. Check previously saved records for loss or corruption. Investigate interrupted writes separately from restoring unsaved work.
+8. On real devices, test location permission grants, denial and changes. Measure battery use during typical outdoor use and document platform differences. No battery threshold has been agreed.
 
-### Proposed post-MVP features
-- Polygon and line drawing/editing tools.
-- Historical weather for 7–10 days before a visit.
-- GPX/KML import and export.
-- Voice recording and transcription.
-- Advanced search and filters.
-- Return navigation along a recorded track.
-- Cloud synchronization across devices.
-- Video attachments.
-- AI extraction, semantic search, and observation comparisons.
+## Reliability risks
 
-## Explicit non-goals for the first release
-- Full AI-powered nature assistant.
-- Predictive mushroom or fishing recommendations.
-- Complex social/community features.
-- Full multi-mode routing for vehicles, boats, and snowmobiles.
-- Sophisticated GIS editing comparable to dedicated GIS software.
+Provider licensing, download limits and available storage can constrain offline maps. GPS accuracy, permission behavior and power consumption vary across devices. Prototype these risks early. If tracking is selected, assess background restrictions and unfinished recording recovery separately. Future synchronization introduces conflicts and duplicate risks.
 
-## MVP acceptance principles
+## Awaiting product decisions
 
-The first release should be considered field-testable only when:
-1. A user can create and retrieve a standalone observation.
-2. A user can save a place and see it on a map.
-3. A user can record a route without relying on continuous internet access.
-4. A user can add waypoints while recording.
-5. A user can save a parking location and navigate back toward it.
-6. Core data is not lost when the app is temporarily offline or interrupted.
-7. Battery use and location permission behavior have been tested on real devices.
+These are outside the current baseline pending clarification.
 
-## Scope warning
+- Whether to include route recording, advanced controls, background tracking or GPS profiles.
+- Parking and return guidance, weather integration, and media attachments, including photos and video.
+- Whether an explicit outing workflow is needed, and how it relates to activity types.
+- Timing of heatmaps, advanced spatial analytics, social or group features and sonar integrations.
+- First field-test platforms and minimum backup, export or recovery expectations.
 
-Background GPS, offline maps, reliable synchronization, and iOS/Android permission differences are substantial engineering tasks. Their feasibility and exact scope should be validated early with small technical prototypes.
+## Confirmed deferrals
+
+Observations, authentication, cloud synchronization and multi-device support are deferred beyond v0.1. No separate remote backend is planned.
+
+## Proposed later work
+
+- GPX/KML interchange, voice recording, transcription and AI-assisted analysis.
+- Route-corridor downloads, line and polygon editing, historical weather, advanced search, recorded-track return and complex multimode routing.
+
+Scheduling remains open. A full AI assistant, predictive fishing or mushroom recommendations and sophisticated GIS editing remain outside the initial release. See [Requirements](REQUIREMENTS.md) for future capabilities.

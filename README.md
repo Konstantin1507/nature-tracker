@@ -1,30 +1,20 @@
 # Nature Tracker
 
-A personal-first mobile outdoor journal and mapping application.
+Nature Tracker is the working name for a personal outdoor journal and mapping app for Android and iOS. One app supports fishing, mushroom foraging, hiking, and general nature exploration. Personal field use will guide any wider release.
 
-Nature Tracker helps record outdoor activities, places, routes, and observations — including fishing, mushroom foraging, hiking, and general nature exploration.
+## First field test
 
-## Project Goals
+The project is moving from discovery into initial implementation. The Git repository is connected to GitHub and initial documentation is in place. Android-first development is proposed. **March 31, 2027** is the target for a field-testable v0.1, with no guaranteed release date.
 
-- Record and explore geographic locations and observations.
-- Track outdoor routes using GPS.
-- Save vehicle parking locations and navigate back to them.
-- Preserve useful context such as weather, notes, and photos.
-- Work reliably offline and minimize battery consumption.
-- Start as a personal tool while keeping the possibility of a wider product release.
+Download a map area before leaving, locate yourself offline, save promising Places even before visiting, and record actual Visits. Local records must survive restarts. No remote backend is planned for v0.1.
 
-## Platforms
+Longer-term goals include GPS routes, parking return guidance, observations, media, and weather context. See the MVP scope for open decisions.
 
-- Android
-- iOS
+## Project structure
 
-## Project Structure
-
-```text
-backend/   Backend application (planned)
-mobile/    Mobile application (planned)
-docs/      Project documentation
-```
+- `mobile/` — planned mobile application
+- `backend/` — reserved for possible future server work
+- `docs/` — product and technical documentation
 
 ## Documentation
 
@@ -36,16 +26,9 @@ docs/      Project documentation
 - [Roadmap](docs/ROADMAP.md)
 - [Technical Stack](docs/TECH_STACK.md)
 
-## Development Status
-
-Currently in the discovery and requirements phase.
-
-The MVP scope, architecture, and technology stack are still being evaluated.
-
 ## Principles
 
-- Offline-first
-- Battery-conscious
-- Preserve original user data
-- Build incrementally
-- Practical before clever
+- Work offline and use GPS efficiently.
+- Preserve original user data and keep it independent of providers wherever practical.
+- Keep the first experience simple.
+- Build incrementally and leave room for extension without speculative infrastructure.
