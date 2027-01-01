@@ -8,7 +8,7 @@ Record confirmed decisions separately from proposals. Add new entries when a dec
 
 ## Original decisions
 
-Read these entries with D-012 through D-016 below. Product direction does not imply v0.1 inclusion.
+Read these entries with D-012 through D-017 below. Product direction does not imply v0.1 inclusion.
 
 ### D-001 — Target platforms
 **Decision:** Android and iOS.  
@@ -76,11 +76,14 @@ Read these entries with D-012 through D-016 below. Product direction does not im
 ### D-016 — First field-test boundaries
 **Confirmed scope.** The [v0.1 baseline](MVP_SCOPE.md) replaces the initial MVP proposal. It covers app initialization, GPS location, maps including offline downloads and viewing, Places, Visits and local persistence across restarts. D-014 and D-015 identify confirmed deferrals.
 
-**Proposed scheduling.** Consider GPX/KML (D-009), voice, transcription and AI (D-010) after v0.1. Timing remains open. D-005 through D-008 remain product goals with first-release coverage unresolved. D-006 still requires technical validation. Field checks and roadmap milestones are proposals. The [technology candidates](TECH_STACK.md) remain unapproved.
+**Proposed scheduling.** Consider GPX/KML (D-009), voice, transcription and AI (D-010) after v0.1. Timing remains open. D-005 through D-008 remain product goals with first-release coverage unresolved. D-006 still requires technical validation. Field checks and roadmap milestones are proposals. D-017 records the subsequent mobile stack selection.
+
+### D-017 — Initial mobile stack
+**Confirmed in commit `706c8cb`.** Use Expo, React Native, React and TypeScript for the mobile app, with npm as the package manager. The root `.nvmrc` pins Node.js. See [implemented versions](TECH_STACK.md#implemented-mobile-stack). Navigation, local persistence and Expo build workflow remain open.
 
 ## Proposals requiring approval
 
-- Android-first sequencing, React Native, Expo, TypeScript and SQLite.
+- Android-first sequencing and SQLite.
 - Detailed offline map workflow and file-based media architecture.
 - Detailed domain design, including how outings relate to activity types.
 

@@ -1,5 +1,18 @@
 # Nature Tracker — Technical stack
 
+## Implemented mobile stack
+
+Commit `706c8cb` initialized the mobile app with npm and Node.js 22.21.1, pinned in the root [`.nvmrc`](../.nvmrc). The [manifest](../mobile/package.json) declares the following versions. The [npm lockfile](../mobile/package-lock.json) records the resolved versions.
+
+| Package | Declared | Locked |
+|---|---|---|
+| Expo | `~58.1.5` | `58.1.5` |
+| React | `19.3.0` | `19.3.0` |
+| React Native | `0.88.2` | `0.88.2` |
+| TypeScript | `~6.0.3` | `6.0.3` |
+
+The entry point `mobile/index.ts` registers `App.tsx` with Expo. TypeScript strict mode is enabled. Navigation remains open between React Navigation and Expo Router. See [development status](DEVELOPMENT_STATUS.md#open-issues) for outstanding validation, audit findings and instruction alignment.
+
 ## Confirmed architectural constraints
 
 - Use one mobile app and shared local persistence across activity types. Keep core capture offline and saved data available after restart.
@@ -14,7 +27,7 @@
 
 | Area | Candidate and evaluation |
 |---|---|
-| Mobile | React Native, Expo and TypeScript. Evaluate native integrations incrementally. Prefer established compatible libraries before custom native modules. |
+| Native integrations | Evaluate native integrations incrementally. Prefer established compatible libraries before custom native modules. |
 | Local data | SQLite shared across activities. Validate offline writes and restart persistence. No schema, fields or enumeration strategy selected. |
 | Geographic model | Consider GeoJSON Point, LineString and Polygon, with MultiPoint, MultiLineString and MultiPolygon where useful. |
 | Future tracking | Preserve time-ordered position samples independently of any rendered line. |
@@ -26,7 +39,7 @@ If attachments are included, normally keep original photos, videos and audio in 
 
 ## Server options
 
-No separate backend is planned for v0.1. Defer authentication, cloud sync and multi-device support. PostgreSQL with PostGIS may be evaluated for future geographic queries. Earlier candidates such as Node.js, Express, MongoDB, Redis and Docker are not required for v0.1.
+No separate backend is planned for v0.1. Defer authentication, cloud sync and multi-device support. PostgreSQL with PostGIS may be evaluated for future geographic queries. Earlier candidates such as Node.js, Express, MongoDB, Redis and Docker are not required as backend infrastructure for v0.1.
 
 ## Historical alternatives
 
