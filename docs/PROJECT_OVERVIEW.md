@@ -34,3 +34,14 @@ Keep the initial experience simple. Download maps before an outing, use GPS and 
 Longer-term context includes time and duration, weather history, notes, media, and time-ordered GPS tracks. A parked vehicle may be far from the access point where a user enters an area, and both may differ from the destination.
 
 See [MVP scope](MVP_SCOPE.md) for the first field test and [Roadmap](ROADMAP.md) for sequencing.
+
+## Extended domain concepts (design pending)
+
+- **Event:** timestamped occurrence, such as drilling a hole, a bite or a catch; relationships to Activity, Visit and Place remain open.
+- **Route:** planned or imported intended path, distinct from a recorded Track. Imported historical recordings can remain Tracks.
+- **LocationSample:** timestamped geographic measurement with accuracy and optional sensor metadata.
+- **Activity Metric:** measured or derived statistic with provenance, such as distance, steps or hole count.
+- **MediaAttachment:** original file and metadata linked to journal records; relationship model remains open.
+- **Deferred task:** durable request for missing external data, such as weather; not a user journal event.
+
+Activity type, environment (e.g. ice, shore, open water) and tracking profile should be independently configurable. A winter fishing outing may include walking between holes and stationary fishing. Offline capture precedes optional enrichment; preserve original records and source attribution for imported or derived data. Exact entity boundaries and SQL design remain open.

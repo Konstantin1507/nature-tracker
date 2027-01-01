@@ -83,9 +83,61 @@ Read these entries with D-012 through D-017 below. Product direction does not im
 
 ## Proposals requiring approval
 
-- Android-first sequencing and SQLite.
+- Android-first sequencing and SQLite (subsequently accepted in D-019/D-020).
 - Detailed offline map workflow and file-based media architecture.
 - Detailed domain design, including how outings relate to activity types.
+
+## Additional decisions and proposals — 2027-01-01
+
+All entries below are dated 2027-01-01. Acceptance of an architectural direction does not imply implementation or inclusion of every related feature in v0.1.
+
+### D-018 — Navigation
+**Accepted.** React Navigation, not Expo Router. Align mobile/AGENTS.md before implementation; dependency installation is not yet verified.
+
+### D-019 — Local database
+**Accepted.** SQLite. Start experiments with expo-sqlite and raw SQL; evaluate Drizzle later if justified. Schema, migrations and recovery remain open.
+
+### D-020 — Platform sequencing
+**Accepted.** Android-first development and initial field testing; retain iOS compatibility. Supersedes earlier Android-first proposals, not D-001.
+
+### D-021 — Native development workflow
+**Provisionally accepted.** Expo Development Builds and Continuous Native Generation (Prebuild). Validate on Android; prefer established libraries before custom native modules. Native configuration and iOS validation remain open.
+
+### D-022 — Map engine and providers
+**Proposed.** Evaluate MapLibre React Native and OpenFreeMap for offline operation. Verify SDK compatibility, licensing, download limits and device behavior before adoption. Google Maps is a possible future online provider, not a required second engine. Preserve provider independence.
+
+### D-023 — Deferred map downloads
+**Accepted.** Capture geography without internet or downloaded maps. On restored connectivity, detect missing coverage around saved records and offer a user-confirmed download. v0.1 covers Places; tracks, polygons and corridor optimization remain future scope. Keep provider cache separate from user records.
+
+### D-024 — Application state management
+**Accepted.** Redux Toolkit for shared operational state, React hooks for local UI state, SQLite as source of truth for saved data. No Redux Saga initially. Consider listener middleware and async thunks as needed; defer RTK Query versus TanStack Query. Do not put complete GPS histories in Redux.
+
+### D-025 — Caching strategy
+**Proposed.** Use library-managed caches and memoized selectors where useful; add caching only when justified. Separate disposable caches from durable user records and downloaded offline maps. No Redis in v0.1; reconsider only for a future backend if justified.
+
+### D-026 — Deferred weather enrichment
+**Accepted product direction; v0.1 inclusion open.** Save original records offline and retrieve historical weather for original event time and location when connectivity permits. Include points, events and future polygons/routes; spatial sampling remains open. Preserve provider, weather timestamp, retrieval timestamp and available resolution/quality information. Distinguish modeled estimates from measurements. Persist retryable work; do not overwrite original user facts. Provider selection and historical availability/latency remain open.
+
+### D-027 — Data interoperability and sharing
+**Accepted product direction; implementation scope open.** Extend D-009 with import/export adapters, external routes and device data (including sonar), provenance, validation, duplicate handling and selective user-controlled file sharing without a mandatory backend. GPX, KML/KMZ and GeoJSON are initial candidates; CSV, FIT, GeoTIFF, MBTiles and versioned native JSON/ZIP are possible extensions. Distinguish planned/imported Route from recorded Track; imported recorded tracks may remain Tracks. Verify vendor capabilities and licenses. Exact formats, fields and priorities remain proposals.
+
+### D-028 — Location and GPS architecture
+**Proposed.** Evaluate expo-location and expo-task-manager behind a replaceable Location Service. Preserve timestamp, coordinates, accuracy and optional altitude, speed and heading. GPS works independently of maps and internet. Consider walking, stationary fishing, boat, transport, hiking and ice-fishing scenarios; keep activity, environment and GPS profile independent. Background recording, sampling thresholds and recovery require device tests and scope approval.
+
+### D-029 — Motion-aware adaptive tracking
+**Proposed.** Use motion signals (pedometer, accelerometer or native activity recognition) to reduce GPS sampling while stationary, resume on movement and retain periodic checks and manual fresh fixes. No steps does not imply no movement (boat or vehicle). Consider battery state and manual overrides. Expo step subscriptions have background limitations; validate native alternatives, wake-up delay, accuracy and actual battery savings. Start with ordinary tracking before adaptive optimization.
+
+### D-030 — Activity metrics and statistics
+**Accepted product direction; detailed model and v0.1 scope open.** Support distance, steps, duration, movement/stops and activity-specific counters such as drilled holes, bites, catches, depth and harvest weight. Derive statistics from timestamped source events and measurements where practical; retain provenance, support corrections and filter GPS drift. Consider configurable counters, voice input and aggregation by time/area. Automatic drilling detection is research only.
+
+### D-031 — Connectivity and persistent task queue
+**Accepted direction.** NetInfo for connectivity and SQLite-backed durable deferred work. Check on connectivity recovery, launch and foreground resume. Respect metered networks, user consent and battery constraints. Define retry/backoff, idempotency and interrupted-job recovery. OS background scheduling is not guaranteed; implementation mechanism remains open. Avoid a general-purpose queue framework until needed.
+
+### D-032 — File storage and media management
+**Proposed.** Use expo-file-system as initial candidate, durable local files for originals and SQLite for metadata/relationships. Separate cache, use relative paths, preserve original audio and separate transcripts. Support future photos, video, audio and documents, backup and selective export. Camera, picker, audio, video, image processing and sharing libraries remain candidates. File lifecycle, consistency and v0.1 media scope remain open.
+
+### D-033 — External services and cost policy
+**Accepted.** Free-first: v0.1 and the free tier must not require paid third-party APIs or incur automatic usage charges. Prefer local processing, open data and legally permitted free services. Verify commercial-use rights, attribution, quotas, offline/caching rights and pricing before adoption. Enforce available spending limits and degrade gracefully when quotas are exhausted; do not silently switch to paid providers. Keep providers replaceable and core offline capture independent of external services. Paid APIs may be considered for a future paid tier only after explicit approval, viable unit economics and cost controls. Monetization, pricing and specific providers remain open.
 
 ## Decision template
 

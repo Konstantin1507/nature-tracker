@@ -1,6 +1,6 @@
 # Nature Tracker — Roadmap
 
-**March 31, 2027** is the development target for a field-testable v0.1. Timing depends on device testing and offline map feasibility. Android-first is proposed. Android and iOS remain product targets.
+**March 31, 2027** is the development target for a field-testable v0.1. Timing depends on device testing and offline map feasibility. Android-first is accepted. Android and iOS remain product targets.
 
 The milestones and exit criteria below are proposed planning checkpoints. Later release work does not gate initial implementation. The earlier 4–6 month estimate assumed part-time development and learning alongside implementation. It is historical context only.
 
@@ -32,7 +32,7 @@ Create and view independent Places. Record and review multiple Visits per Place 
 
 Run the [proposed field checks](MVP_SCOPE.md#proposed-field-checks) on agreed real devices. Test permissions, battery use, performance and outdoor usability. Investigate data loss, tune performance and fix critical failures.
 
-**Exit criteria** — Review field results and document limitations for the first field-test build. First-test platform coverage remains open.
+**Exit criteria** — Review field results and document limitations for the first field-test build. Android is the initial field-test platform; iOS validation remains later.
 
 ## 5. Broader release preparation
 
@@ -43,3 +43,7 @@ Validate the core workflow on both Android and iOS. Verify privacy, backup and r
 ## Later capabilities
 
 Revisit [pending and future requirements](REQUIREMENTS.md) before scheduling features. Prototype background GPS before committing to tracking behavior. Evaluate migration and conflict handling before introducing cloud services.
+
+## Architecture-first planning refinement (proposed)
+
+Before broad implementation, review domain entities and relationships, module boundaries and provider adapters, then database schema/migrations and repository structure. Run focused map, GPS, background and SQLite prototypes in parallel to test assumptions. Use Codex for bounded implementation and tests under AGENTS.md; the owner approves significant decisions and scope changes. Do not postpone all implementation until future features are fully designed. Preserve the March 31 target and prioritize the confirmed field workflow, including deferred map download offers.

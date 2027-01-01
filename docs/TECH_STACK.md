@@ -11,7 +11,7 @@ Commit `706c8cb` initialized the mobile app with npm and Node.js 22.21.1, pinned
 | React Native | `0.88.2` | `0.88.2` |
 | TypeScript | `~6.0.3` | `6.0.3` |
 
-The entry point `mobile/index.ts` registers `App.tsx` with Expo. TypeScript strict mode is enabled. Navigation remains open between React Navigation and Expo Router. See [development status](DEVELOPMENT_STATUS.md#open-issues) for outstanding validation, audit findings and instruction alignment.
+The entry point `mobile/index.ts` registers `App.tsx` with Expo. TypeScript strict mode is enabled. React Navigation is accepted (D-018); installation is not verified. See [development status](DEVELOPMENT_STATUS.md#open-issues) for outstanding validation, audit findings and instruction alignment.
 
 ## Confirmed architectural constraints
 
@@ -28,7 +28,7 @@ The entry point `mobile/index.ts` registers `App.tsx` with Expo. TypeScript stri
 | Area | Candidate and evaluation |
 |---|---|
 | Native integrations | Evaluate native integrations incrementally. Prefer established compatible libraries before custom native modules. |
-| Local data | SQLite shared across activities. Validate offline writes and restart persistence. No schema, fields or enumeration strategy selected. |
+| Local data | SQLite accepted; expo-sqlite with raw SQL for initial experiments. Drizzle remains optional. Validate offline writes and restart persistence. No schema, fields or enumeration strategy selected. |
 | Geographic model | Consider GeoJSON Point, LineString and Polygon, with MultiPoint, MultiLineString and MultiPolygon where useful. |
 | Future tracking | Preserve time-ordered position samples independently of any rendered line. |
 | Integration | Keep domain models independent of UI and isolate replaceable services behind interfaces. |
@@ -51,11 +51,45 @@ The earlier server proposal paired Node.js and Express with MongoDB for document
 
 - Compare map providers and rendering libraries for permitted downloads, offline storage limits, detail levels and size estimates. Test offline rendering and behavior outside coverage.
 - Evaluate Expo workflow options (managed, prebuild or bare), development build configuration, testing infrastructure and device coverage.
-- Validate Android and iOS location permissions, GPS accuracy and battery use on devices. Platform sequencing remains open.
-- Choose the local persistence library, SQL schema, migration strategy, backup and recovery approach. Test interrupted writes and restart behavior before relying on the storage design.
+- Validate Android and iOS location permissions, GPS accuracy and battery use on devices. Android-first sequencing is accepted; iOS remains a product target.
+- Validate expo-sqlite; choose SQL schema, migration strategy, backup and recovery approach. Test interrupted writes and restart behavior before relying on the storage design.
 
 ### Conditional and future investigations
 
 - Before committing to background tracking, prototype screen-off operation, platform permission limits, configurable sampling intervals, accuracy versus power use and recovery after interruption or reboot.
 - For return guidance, check compass availability and poor GPS accuracy. For interchange, test GPX/KML compatibility and waypoint metadata preservation.
 - Before introducing remote storage, evaluate hosting, authentication, media backup, sync protocol, conflict resolution and duplicate prevention.
+
+## Stack decisions after initialization
+
+| Area | Decision or candidate | Status |
+|---|---|---|
+| Navigation | React Navigation | Accepted |
+| State | Redux Toolkit + React hooks; no Saga | Accepted |
+| Database | SQLite; expo-sqlite / raw SQL first | Accepted direction |
+| Native workflow | Expo Development Build + CNG | Provisional |
+| Maps | MapLibre React Native / OpenFreeMap | Proposed, validate terms and offline behavior |
+| Location | expo-location / expo-task-manager | Proposed |
+| Motion | expo-sensors / native activity recognition | Proposed |
+| Connectivity | @react-native-community/netinfo | Accepted direction |
+| Deferred work | SQLite-backed tasks; scheduling mechanism open | Accepted direction |
+| Files | expo-file-system; durable originals and separate cache | Proposed |
+| Remote query cache | RTK Query / TanStack Query | Deferred |
+| Redis | Not required for v0.1 | Proposed caching strategy; no backend planned |
+
+These choices are not evidence of installed packages. See [D-018–D-032](DECISIONS.md).
+
+## Official references for evaluation
+
+- [React Navigation](https://reactnavigation.org/docs/getting-started/), [Redux Toolkit](https://redux-toolkit.js.org/), [listener middleware](https://redux-toolkit.js.org/api/createListenerMiddleware)
+- [Expo SQLite](https://docs.expo.dev/versions/latest/sdk/sqlite/), [development builds](https://docs.expo.dev/develop/development-builds/introduction/), [CNG](https://docs.expo.dev/workflow/continuous-native-generation/)
+- [MapLibre React Native](https://maplibre.org/maplibre-react-native/docs/), [OpenFreeMap terms](https://openfreemap.org/tos/)
+- [Expo Location](https://docs.expo.dev/versions/latest/sdk/location/), [TaskManager](https://docs.expo.dev/versions/latest/sdk/task-manager/), [Sensors](https://docs.expo.dev/versions/latest/sdk/sensors/), [Android activity transitions](https://developer.android.com/develop/sensors-and-location/location/transitions)
+- [NetInfo](https://github.com/react-native-netinfo/react-native-netinfo), [Expo FileSystem](https://docs.expo.dev/versions/latest/sdk/filesystem/), [Expo Audio](https://docs.expo.dev/versions/latest/sdk/audio/)
+- [Historical weather candidate](https://open-meteo.com/en/docs/historical-weather-api), [GPX](https://www.topografix.com/gpx.asp), [GeoJSON](https://www.rfc-editor.org/rfc/rfc7946), [KML](https://developers.google.com/kml/documentation/kmlreference)
+
+References are starting points, not a completed compatibility or licensing review.
+
+## External service cost policy
+
+D-033 requires free-first provider selection. Evaluate commercial-use rights, attribution, offline rights, quotas and billing exposure before adoption. Paid providers are future paid-tier candidates only, subject to approval and sustainable economics.

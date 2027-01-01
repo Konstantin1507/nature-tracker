@@ -16,6 +16,8 @@
 
 Offline area downloading and offline viewing are required. Show current GPS position and saved Places on downloaded maps. GPS and local data collection must work outside downloaded coverage.
 
+After connectivity returns, identify missing offline coverage around saved Places and offer a user-confirmed download. Capture must not depend on accepting the offer.
+
 Keep provider integration replaceable. Separate user geography from licensed map data and respect provider download and storage restrictions.
 
 ## Pending product decisions
@@ -31,7 +33,7 @@ The details below await approval. Offline downloading and viewing are confirmed.
 
 ### Scope questions
 
-- Which platforms will participate in the first field test? What backup, export and recovery behavior is essential beyond preserving saved records after restart?
+- What backup, export and recovery behavior is essential beyond preserving saved records after restart?
 - Does v0.1 need an explicit Trip workflow? How should Trips relate to activity types? Which fishing and foraging fields should come first?
 - Should route recording, advanced controls, background GPS, recording profiles or parking guidance be included? What accuracy and sampling intervals are practical?
 - Should current weather or media attachments be included? Decide separately for photos, video and audio, and identify supported record types.
@@ -70,3 +72,19 @@ These descriptions preserve product goals and options outside the approved basel
 - If sync is introduced, persist locally first and synchronize automatically when connectivity returns. Define conflict handling and duplicate prevention before multi-device rollout.
 - Protect credentials when accounts are introduced. Keep sharing explicit and user-controlled. Explain background location permissions if tracking is added.
 - Define backup, restore and data deletion behavior before public release, including account deletion if applicable.
+
+### Extended field scenarios and deferred enrichment
+
+- Support winter ice fishing: distinguish drilled holes, revisits, depth, bites and catches; allow movement between holes and stationary periods. Historical ice tracks are not evidence of current ice safety.
+- Consider activity-independent GPS profiles and motion-aware sampling with periodic checks, manual fixes and battery-aware behavior. Do not infer stationary state from zero steps alone. Validate background operation and energy savings.
+- Record source events and measurements for distance, steps, duration, stops, drilled holes, catches and other activity metrics. Support later aggregation by time, activity and geographic area; filter GPS drift and allow corrections.
+- Retrieve historical weather for the original time/location of offline records after connectivity returns, including future polygon and route records. Define spatial sampling, retry policy and provider availability; preserve provenance and distinguish estimates from direct measurements.
+- Support durable deferred tasks and recovery after restart. Respect consent, metered networks and battery constraints; background execution is best effort.
+- Preserve original media files, separate temporary caches, and keep transcripts/AI outputs distinct. External processing requires appropriate consent.
+- Support external route/device imports (including sonar where supported), selective file sharing, validation, provenance, duplicate prevention and format versioning. Distinguish planned routes from recorded tracks. Respect third-party licenses and privacy.
+
+These product directions do not add weather, media, tracks, motion detection, metrics or interchange to the mandatory v0.1 baseline.
+
+## External service cost constraint
+
+The MVP and free tier must not depend on paid third-party APIs. Exhausted quotas or unavailable providers must not prevent core local capture. Paid-tier integrations are optional future scope (D-033).

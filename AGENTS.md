@@ -137,3 +137,11 @@ After an implementation task, provide:
 Keep source code, identifiers, comments, commit messages, and project documentation in English.
 
 Use the language requested by the project owner for explanations and discussions.
+
+## Architecture-first collaboration
+
+Use the decision log as the authority for accepted versus proposed choices. Review domain boundaries and data ownership before broad implementation; validate uncertain library capabilities with focused prototypes. Codex may implement bounded tasks and tests, but must not silently settle open decisions or expand scope. Keep SQLite authoritative for durable records, Redux for operational state, and provider-specific data behind appropriate adapters. Preserve offline capture and original data when optional enrichment fails. Align nested agent instructions with accepted decisions before changing navigation or other significant architecture.
+
+## External service cost policy
+
+Follow D-033. Do not introduce paid APIs, automatic billable overages or paid fallback without explicit owner approval. Verify licensing and quotas; preserve offline functionality and document cost risks.

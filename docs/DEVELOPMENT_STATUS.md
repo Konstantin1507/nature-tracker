@@ -4,7 +4,7 @@
 
 The repository is connected to GitHub and initial documentation is complete. Commit `706c8cb` initialized the [Expo TypeScript application](TECH_STACK.md#implemented-mobile-stack) in `mobile/`. The starter screen runs on Android. Maps, GPS, Places, Visits and offline persistence remain to be implemented. No separate backend is planned for v0.1.
 
-The first field-testable v0.1 is targeted for **March 31, 2027**. This is a planning target with no release guarantee. Android and iOS remain in scope for the product. Android-first development is proposed. First-test platform coverage remains open.
+The first field-testable v0.1 is targeted for **March 31, 2027**. This is a planning target with no release guarantee. Android and iOS remain in scope for the product. Android-first development is accepted. Android is the initial field-test platform; iOS validation remains later.
 
 ## Verification at initialization
 
@@ -12,8 +12,8 @@ The project owner reported that Expo Doctor passed 20/20 checks, the TypeScript 
 
 ## Open issues
 
-- Choose React Navigation or Expo Router. Neither is declared in the mobile manifest.
-- Align [root instructions](../AGENTS.md) and [mobile instructions](../mobile/AGENTS.md). The mobile file prescribes Expo Router while the project requires approval for unresolved architecture choices.
+- React Navigation is accepted; installation and integration are not yet verified.
+- Align [root instructions](../AGENTS.md) and [mobile instructions](../mobile/AGENTS.md). The mobile file reportedly prescribes Expo Router; update it to match D-018 before implementation. The mobile file is not included in this documentation update.
 - Investigate three moderate npm audit findings reported through `@expo/fingerprint` → `minimatch`. Remediation remains open.
 - Validate the app at runtime on iOS.
 
@@ -30,3 +30,13 @@ Track milestones here. Keep proposed work separate from completed work.
 - [ ] Review the overview and confirm requirements approval, including which acceptance checks remain proposals.
 - [ ] Prepare user journeys for map download, saving an unvisited Place and recording repeat Visits offline.
 - [ ] Review architecture and technology candidates against prototype evidence before approving implementation choices.
+
+## Architecture discussion update
+
+D-018–D-032 record decisions and proposals from the January 1 discussion. React Navigation, SQLite, Android-first, Redux Toolkit and NetInfo/durable-task direction are accepted. Expo development builds are provisional. MapLibre/OpenFreeMap, location and motion adapters, caching and media storage require validation or approval as recorded in the decision log. No package installation, code changes, builds, Git operations or device tests were performed in this documentation update.
+
+Next: review the domain model, module boundaries and database design; run focused technical prototypes in parallel. Keep the March 31 baseline separate from future functionality.
+
+## External service policy update
+
+D-033 accepted: free-first external services. Provider licensing, quotas and billing controls remain to be validated; monetization is not decided.

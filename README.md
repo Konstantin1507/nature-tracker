@@ -4,15 +4,15 @@ Nature Tracker is the working name for a personal outdoor journal and mapping ap
 
 ## First field test
 
-The project is moving from discovery into initial implementation. The Git repository is connected to GitHub and initial documentation is in place. Android-first development is proposed. **March 31, 2027** is the target for a field-testable v0.1, with no guaranteed release date.
+The project is moving from discovery into initial implementation. The Git repository is connected to GitHub and initial documentation is in place. Android-first development is accepted. **March 31, 2027** is the target for a field-testable v0.1, with no guaranteed release date.
 
-Download a map area before leaving, locate yourself offline, save promising Places even before visiting, and record actual Visits. Local records must survive restarts. No remote backend is planned for v0.1.
+Download a map area before leaving, locate yourself offline, save promising Places even before visiting, and record actual Visits. Local records must survive restarts. When connectivity returns, offer downloads for missing map coverage around saved Places. No remote backend is planned for v0.1.
 
 Longer-term goals include GPS routes, parking return guidance, observations, media, and weather context. See the MVP scope for open decisions.
 
 ## Project structure
 
-- `mobile/` — planned mobile application
+- `mobile/` — initialized mobile application
 - `backend/` — reserved for possible future server work
 - `docs/` — product and technical documentation
 

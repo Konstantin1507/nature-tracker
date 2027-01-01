@@ -1,10 +1,10 @@
 # Nature Tracker — v0.1 field-test scope
 
-Target March 31, 2027 for a first field test. This is a development target, not a release commitment. Android-first is proposed for the Android and iOS product.
+Target March 31, 2027 for a first field test. This is a development target, not a release commitment. Android-first is accepted for the Android and iOS product.
 
 ## Confirmed v0.1 requirements
 
-Initialize the app, show a map and current GPS position, download and view offline maps, create and view Places, and record and review Visits. Display saved Places and GPS position on offline maps. GPS and local capture must work beyond downloaded coverage. Preserve saved records locally across restarts.
+Initialize the app, show a map and current GPS position, download and view offline maps, create and view Places, and record and review Visits. Display saved Places and GPS position on offline maps. GPS and local capture must work beyond downloaded coverage. Preserve saved records locally across restarts. When connectivity returns, offer a user-confirmed download for missing map coverage around saved Places (D-023).
 
 ## Proposed field checks
 
@@ -18,7 +18,8 @@ These checks await review. They describe ways to evaluate the baseline without a
 5. Restart offline and reopen the downloaded area, Places and Visits. Verify that saved data survives.
 6. Leave downloaded coverage and verify that GPS and local capture still work without a base map.
 7. Interrupt the app during a field session and reopen it offline. Check previously saved records for loss or corruption. Investigate interrupted writes separately from restoring unsaved work.
-8. On real devices, test location permission grants, denial and changes. Measure battery use during typical outdoor use and document platform differences. No battery threshold has been agreed.
+8. After saving a Place outside downloaded coverage, restore connectivity and verify that missing coverage can be offered without modifying the Place or downloading without confirmation.
+9. On real devices, test location permission grants, denial and changes. Measure battery use during typical outdoor use and document platform differences. No battery threshold has been agreed.
 
 ## Reliability risks
 
@@ -32,7 +33,7 @@ These are outside the current baseline pending clarification.
 - Parking and return guidance, weather integration, and media attachments, including photos and video.
 - Whether an explicit outing workflow is needed, and how it relates to activity types.
 - Timing of heatmaps, advanced spatial analytics, social or group features and sonar integrations.
-- First field-test platforms and minimum backup, export or recovery expectations.
+- Minimum backup, export or recovery expectations.
 
 ## Confirmed deferrals
 
@@ -44,3 +45,11 @@ Observations, authentication, cloud synchronization and multi-device support are
 - Route-corridor downloads, line and polygon editing, historical weather, advanced search, recorded-track return and complex multimode routing.
 
 Scheduling remains open. A full AI assistant, predictive fishing or mushroom recommendations and sophisticated GIS editing remain outside the initial release. See [Requirements](REQUIREMENTS.md) for future capabilities.
+
+## Additional scope guardrails
+
+D-025–D-032 describe future capabilities or technical directions, not automatic release commitments. Weather enrichment, file/media capture, interchange, activity metrics, adaptive motion tracking and full background recording remain scope decisions. Android is the initial test platform; iOS compatibility remains a product requirement. The durable-task mechanism should be implemented only to the extent needed by approved workflows.
+
+## External service budget
+
+No required paid third-party APIs or automatic billable overages in v0.1. Optional enrichment must degrade gracefully (D-033).
