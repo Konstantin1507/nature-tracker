@@ -19,7 +19,7 @@ The entry point `mobile/index.ts` registers `App.tsx` with Expo. TypeScript stri
 - Keep domain logic independent of map providers. Separate user coordinates, Places, tracks and polygons from provider-specific map storage. Honor licensing, download limits and offline storage rules.
 - Require offline downloads and viewing in v0.1. Support future provider changes, base-map switching and optional satellite, terrain and other layers where available.
 - Preserve original user data independently of external services wherever practical. Leave room for migration and future sync without building server infrastructure now.
-- Separate geometry from descriptive properties and Observation content. Allow points, lines and polygons without requiring editing tools in v0.1.
+- Separate geometry from descriptive properties and Observation content. Support basic creation, persistence and display of points, lines and polygons in v0.1; advanced editing remains deferred (D-034).
 - Preserve original media and user facts separately from derived content. Leave room for historical weather with source and timestamp and separately identifiable AI-generated metadata.
 - Keep GPS use battery-conscious.
 
@@ -40,6 +40,8 @@ If attachments are included, normally keep original photos, videos and audio in 
 ## Server options
 
 No separate backend is planned for v0.1. Defer authentication, cloud sync and multi-device support. PostgreSQL with PostGIS may be evaluated for future geographic queries. Earlier candidates such as Node.js, Express, MongoDB, Redis and Docker are not required as backend infrastructure for v0.1.
+
+Future cloud direction (D-036): Node.js with Express or Fastify, PostgreSQL/PostGIS and an ORM are candidates. A shared API should serve mobile and web. Keep mobile SQLite authoritative for offline capture and separate domain rules from local/remote persistence adapters. Sync protocol, identifiers, revisions, tombstones, conflict resolution and retries require design before implementation. Docker and Sonar tooling are not mandated for v0.1.
 
 ## Historical alternatives
 

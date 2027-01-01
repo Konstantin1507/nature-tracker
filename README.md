@@ -10,6 +10,8 @@ Download a map area before leaving, locate yourself offline, save promising Plac
 
 Longer-term goals include GPS routes, parking return guidance, observations, media, and weather context. See the MVP scope for open decisions.
 
+v0.1 includes basic point, line and polygon capture and display, including nested and overlapping polygons. The product is intended for international outdoor activities. Future cloud sync and a web client are planned directions, not v0.1 requirements.
+
 ## Project structure
 
 - `mobile/` — initialized mobile application

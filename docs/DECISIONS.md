@@ -139,6 +139,18 @@ All entries below are dated 2027-01-01. Acceptance of an architectural direction
 ### D-033 — External services and cost policy
 **Accepted.** Free-first: v0.1 and the free tier must not require paid third-party APIs or incur automatic usage charges. Prefer local processing, open data and legally permitted free services. Verify commercial-use rights, attribution, quotas, offline/caching rights and pricing before adoption. Enforce available spending limits and degrade gracefully when quotas are exhausted; do not silently switch to paid providers. Keep providers replaceable and core offline capture independent of external services. Paid APIs may be considered for a future paid tier only after explicit approval, viable unit economics and cost controls. Monetization, pricing and specific providers remain open.
 
+### D-034 — Geometry in v0.1
+**Accepted.** Extend D-004, D-016 and D-023: support creation, local persistence and map display of points, lines and polygons in v0.1, including nested and overlapping polygons. Do not impose non-overlap or automatic containment relationships. Advanced GIS editing and automated track recording remain separate scope decisions. Exact drawing UX, validation and offline coverage sampling remain open.
+
+### D-035 — International activity model
+**Accepted direction.** Design for worldwide outdoor use, including diving, marine and desert environments. Keep activity type, environment and tracking profile independent and extensible. Specialized sensors, marine navigation and underwater positioning are not MVP commitments.
+
+### D-036 — Future cloud and web architecture
+**Accepted direction.** Preserve mobile offline-first operation with SQLite; a future shared cloud API should serve mobile and web clients. Node.js, Express or Fastify, PostgreSQL/PostGIS and an ORM are candidates, not finalized selections. Cloud, web and sync remain deferred beyond v0.1. Define identity, revisions, deletions, conflict handling and retries before implementing sync. Keep domain rules independent of persistence adapters where practical.
+
+### D-037 — Codex collaboration
+**Accepted direction.** Use Codex for bounded tasks, reviews, prototypes and tests under AGENTS.md. Owner approves significant architecture and scope changes. Align nested instructions before implementation. Git commits and pushes require explicit approval.
+
 ## Decision template
 
 ### D-XXX — Short title

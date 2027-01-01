@@ -142,6 +142,10 @@ Use the language requested by the project owner for explanations and discussions
 
 Use the decision log as the authority for accepted versus proposed choices. Review domain boundaries and data ownership before broad implementation; validate uncertain library capabilities with focused prototypes. Codex may implement bounded tasks and tests, but must not silently settle open decisions or expand scope. Keep SQLite authoritative for durable records, Redux for operational state, and provider-specific data behind appropriate adapters. Preserve offline capture and original data when optional enrichment fails. Align nested agent instructions with accepted decisions before changing navigation or other significant architecture.
 
+## Geometry and future clients
+
+Follow D-034–D-037. Support independent point, line and polygon records, including overlap and nesting. Do not assume a specific country, activity or environment. Preserve a path to future shared cloud API and web clients without introducing server infrastructure now. Do not implement synchronization or select a final server stack without approval. Use bounded Codex tasks and report unresolved decisions.
+
 ## External service cost policy
 
 Follow D-033. Do not introduce paid APIs, automatic billable overages or paid fallback without explicit owner approval. Verify licensing and quotas; preserve offline functionality and document cost risks.

@@ -22,6 +22,8 @@ Initialize the app and basic screen navigation. Establish shared local storage, 
 
 **Exit criteria** — A reproducible development build on the initial platform displays location and downloaded maps offline. Basic persistence and automated checks run.
 
+Validate basic point, line and polygon creation/rendering, including nesting and overlap (D-034), during foundation and field workflow work. Review geometry persistence and validation before broad implementation.
+
 ## 3. Field workflow
 
 Create and view independent Places. Record and review multiple Visits per Place across activities. Add input validation, error handling and tests for interrupted operations and unavailable connectivity.

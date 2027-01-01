@@ -37,6 +37,10 @@ D-018–D-032 record decisions and proposals from the January 1 discussion. Reac
 
 Next: review the domain model, module boundaries and database design; run focused technical prototypes in parallel. Keep the March 31 baseline separate from future functionality.
 
+## Geometry, international scope and collaboration update
+
+D-034–D-037 record the latest approved directions: basic point/line/polygon support in v0.1, international activity extensibility, deferred shared cloud/web architecture and bounded Codex collaboration. No code, package, build or Git changes were performed. Geometry UX, sync design and final server stack remain open. Verify and align mobile/AGENTS.md before navigation implementation.
+
 ## External service policy update
 
 D-033 accepted: free-first external services. Provider licensing, quotas and billing controls remain to be validated; monetization is not decided.

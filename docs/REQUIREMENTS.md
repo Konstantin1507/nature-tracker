@@ -20,6 +20,8 @@ After connectivity returns, identify missing offline coverage around saved Place
 
 Keep provider integration replaceable. Separate user geography from licensed map data and respect provider download and storage restrictions.
 
+Support basic creation, offline persistence and display of points, lines and polygons (D-034). Nested and overlapping polygons must remain independent. Exact drawing and validation behavior is open. D-023 missing-coverage offers remain required for Places; coverage sampling for extended geometry needs design.
+
 ## Pending product decisions
 
 ### Proposed download workflow
@@ -38,7 +40,7 @@ The details below await approval. Offline downloading and viewing are confirmed.
 - Should route recording, advanced controls, background GPS, recording profiles or parking guidance be included? What accuracy and sampling intervals are practical?
 - Should current weather or media attachments be included? Decide separately for photos, video and audio, and identify supported record types.
 - When should GPX/KML, voice recording, transcription, AI, heatmaps, advanced spatial analytics, social or group features and sonar integrations be considered?
-- Is a web dashboard needed later? Should a future server support multiple users from the outset?
+- Define the future web client scope and multi-user server requirements (D-036).
 
 ## Future requirements
 
@@ -53,7 +55,7 @@ These descriptions preserve product goals and options outside the approved basel
 
 ### Maps, tracks and return journeys
 
-- Support lines and polygons alongside points, with drawing and editing tools. Consider multi-geometries. Allow provider and base-map switching, optional satellite, terrain and other supported layers, and map downloads along route corridors.
+- Extend baseline line and polygon support with advanced drawing and editing tools. Consider multi-geometries. Allow provider and base-map switching, optional satellite, terrain and other supported layers, and map downloads along route corridors.
 - Start, pause, resume and stop optional offline recording. Store timestamped positions locally, add waypoints and Observations during recording, and display distance and elapsed time.
 - Offer configurable energy-saving and accurate profiles subject to validation. Investigate screen-off recording within OS permission limits and recovery of unfinished tracks after interruptions or device restarts. Consider manual track editing, elevation and other statistics.
 - Save a vehicle point independently of a track. Show offline distance and direction using location and a compass where available. Warn about poor GPS accuracy.

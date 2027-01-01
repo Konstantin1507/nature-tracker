@@ -6,6 +6,8 @@ Nature Tracker is a working name, with commercial branding undecided. The first 
 
 Use one Android and iOS application for winter and summer fishing, mushroom foraging, hiking, and general nature exploration. All activities share maps, location services, persistence, and geographic records in the same database. Add specialized forms, fields, filters, and analytics as needs emerge.
 
+The activity model is intended for worldwide use, including diving, marine and desert activities. Activity types and environments must be extensible without separate apps. Specialized hardware and underwater positioning remain future investigations (D-035).
+
 ## Outdoor scenarios
 
 A friend suggests a lakeshore. Save it as a **Place** before ever going there. Later, record a fishing **Visit** and then a hiking **Visit** at the same Place. The first activity never limits later uses.
@@ -26,6 +28,8 @@ A forager could later record an optional Track, add Observations along the way a
 - A **Destination** is the intended endpoint of a journey, which may differ from both the access point and parking location.
 
 These concepts leave fields, enumerations, and SQL schema open.
+
+Places may use point, line or polygon geometry in v0.1; nested and overlapping polygons remain independent (D-034).
 
 ## Field use
 
