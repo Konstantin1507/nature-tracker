@@ -95,3 +95,11 @@ References are starting points, not a completed compatibility or licensing revie
 ## External service cost policy
 
 D-033 requires free-first provider selection. Evaluate commercial-use rights, attribution, offline rights, quotas and billing exposure before adoption. Paid providers are future paid-tier candidates only, subject to approval and sustainable economics.
+
+## Local AI direction
+
+D-041 and D-042 favor offline audio capture and on-device transcription and extraction where feasible. Evaluate model licensing, language quality, memory, storage, latency, battery and platform compatibility before selection. Keep optional cloud providers replaceable and subject to D-033 and consent. No model or library is selected.
+
+## Product principles — D-043–D-049
+
+Design for recoverable records, safe migrations and independent backup/restore/export. Soft deletion, undo implementation, backup format and retention are not selected. Validate restore and migration behavior before relying on it.

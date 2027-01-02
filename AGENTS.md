@@ -69,10 +69,6 @@ Prefer official documentation and primary sources.
 - Evaluate dependencies before introducing them.
 - Consider Android and iOS compatibility.
 
-## Field usability
-
-Follow D-038 and D-039. Keep common capture actions fast, offline and non-blocking; avoid mandatory optional fields. Provide localizable, skippable and replayable guidance. Do not introduce voice processing into v0.1. Future transcription and extraction must preserve originals and capture-time metadata, distinguish inferred data and require review before committing inferred facts.
-
 ## Code quality
 
 - Prefer readable, explicit code.
@@ -153,3 +149,15 @@ Follow D-034–D-037. Support independent point, line and polygon records, inclu
 ## External service cost policy
 
 Follow D-033. Do not introduce paid APIs, automatic billable overages or paid fallback without explicit owner approval. Verify licensing and quotas; preserve offline functionality and document cost risks.
+
+## Old Nokia First and quick capture
+
+Follow D-038–D-040. Keep primary workflows discoverable without mandatory tutorials. Aim for two or three taps for typical offline Place and Visit capture using sensible defaults, recent choices and activity context. Minimize required input and expose advanced controls only when relevant. Keep v0.1 onboarding and contextual help localized, non-blocking, skippable, replayable and disableable. Preserve dated historical records and independent geometries. Do not introduce advanced analytics, tutorial infrastructure or additional MVP features without approval.
+
+## Voice and AI
+
+Follow D-039, D-041 and D-042. Basic recording in v0.1 remains open. Defer transcription and AI extraction beyond v0.1. Future multilingual voice input may yield multiple candidates per note. Never invent missing facts. Require user review and allow correction before saving inferred data. Preserve original audio and capture-time metadata, prefer local processing, keep cloud AI optional, and defer heavy work when appropriate. Do not select models or expand v0.1 without approval.
+
+## Product principles — D-043–D-049
+
+Apply D-043–D-049: repeatable offline contextual help, forgiving field UI, minimal capture, private-by-default records, user-controlled recovery/export and explainable AI. Do not choose retention, backup formats or expand release scope without approval.

@@ -2,7 +2,7 @@
 
 **Status:** Historical decisions and current amendments
 
-**Last updated:** 2027-01-01
+**Last updated:** 2027-01-02
 
 Record confirmed decisions separately from proposals. Add new entries when a decision is made.
 
@@ -89,7 +89,7 @@ Read these entries with D-012 through D-017 below. Product direction does not im
 
 ## Additional decisions and proposals — 2027-01-01
 
-All entries below are dated 2027-01-01. Acceptance of an architectural direction does not imply implementation or inclusion of every related feature in v0.1.
+Entries D-018 through D-037 and the original versions of D-038 and D-039 are dated 2027-01-01. Acceptance of an architectural direction does not imply implementation or inclusion of every related feature in v0.1.
 
 ### D-018 — Navigation
 **Accepted.** React Navigation, not Expo Router. Align mobile/AGENTS.md before implementation; dependency installation is not yet verified.
@@ -151,11 +151,51 @@ All entries below are dated 2027-01-01. Acceptance of an architectural direction
 ### D-037 — Codex collaboration
 **Accepted direction.** Use Codex for bounded tasks, reviews, prototypes and tests under AGENTS.md. Owner approves significant architecture and scope changes. Align nested instructions before implementation. Git commits and pushes require explicit approval.
 
-### D-038 — User onboarding, tutorials and contextual help
-**Accepted.** Include brief skippable onboarding, first-use contextual hints and basic offline help in v0.1. Allow users to disable and replay guidance. Localize instructional content and keep it non-blocking. Defer advanced interactive tutorials, video and AI assistance. Exact UI and implementation remain open.
+## Product experience decisions — 2027-01-02
 
-### D-039 — Quick capture and voice-assisted data entry
-**Accepted.** Aim for typical Place and Visit capture in two or three taps, offline, without mandatory text where practical. Support sensible defaults, recent selections and activity context; allow later detail entry. Treat the tap count as a UX target, not a universal constraint for drawing or permission flows. Future events and observations should follow the same principle. Extend D-010 and D-032 with voice-assisted creation and enrichment: preserve original audio and capture-time location/time, transcribe and extract candidate structured records, support multiple records from one note, and allow review and correction before committing inferred facts. Do not invent missing values. Support multilingual input, deferred processing and local-first evaluation under D-033. Voice capture and processing remain beyond v0.1; technology choices are open.
+### D-038 — Old Nokia First
+**Accepted product principle.** Keep the primary interface minimal, intuitive and usable without mandatory training. Prefer short, discoverable field workflows and progressive disclosure of advanced features. Optional contextual hints or short GIF demonstrations may help with genuinely complex actions. Exact navigation and interaction design remain open. This is a usability principle, not a legacy-device compatibility requirement.
+
+**Original decision (2027-01-01) — User onboarding, tutorials and contextual help.** The v0.1 commitment stands. Offer brief, skippable onboarding, contextual first-use hints and basic offline help. Localize guidance and let users skip, disable and replay it without interrupting capture. D-043 extends this approach. Advanced interactive tutorials, video and AI assistance remain deferred. The exact UI and implementation remain open.
+
+### D-039 — Quick capture
+**Accepted direction.** Minimize required input for offline capture of Places and their supported geometries. Allow optional details to be added later. Do not require an outing, account, connectivity or optional enrichment to save a Place. Exact fields and editing workflows remain open.
+
+**Original decision (2027-01-01) — Quick capture and voice-assisted data entry.** Aim for two or three taps for typical offline Place or Visit capture. Use sensible defaults, recent selections and activity context. Avoid mandatory text where practical and allow later detail entry. Drawing geometry and granting permissions may take more taps. Apply the same principle to future Events and Observations.
+
+The original decision deferred voice capture and processing beyond v0.1. D-041 reopens only basic offline recording for v0.1. D-041 and D-042 carry forward the voice requirements extending D-010 and D-032.
+
+### D-040 — Spatial and temporal history
+**Accepted product direction.** Preserve dated Visits and, in later scope, Observations and environmental changes so users can retrospectively compare the same area over time. Independent overlapping and nested geometries may describe different natural features or resources, such as thyme, mushrooms and wild strawberries. Preserve historical facts rather than replacing them with current conditions. Advanced temporal visualization, predictive analytics and AI remain deferred; no additional v0.1 features are implied.
+
+### D-041 — Voice-Assisted Quick Capture
+**Accepted product direction.** Provide voice as an alternative quick-capture method. Save original audio offline with available capture-time and location metadata. Inclusion of basic voice recording in v0.1 remains open.
+
+For future voice-assisted entry, support multilingual voice input and deferred transcription. A single note may yield multiple candidate records to create or enrich. Preserve originals and distinguish inferences from user facts. AI must never invent missing information. Require user review and allow correction of AI-generated structured data before saving it to the journal. This review does not block saving the original audio. Transcription, structured extraction and AI processing remain beyond v0.1.
+
+### D-042 — Local AI First
+**Accepted architectural direction.** Prefer on-device AI without per-request fees where feasible. Keep cloud AI optional and subject to D-033, explicit approval and appropriate consent. Defer resource-intensive processing when appropriate to protect battery life. Keep AI providers replaceable and derived outputs separate from original user data. Models, libraries, device feasibility and implementation timing remain open.
+
+### D-043 — Contextual Help & Progressive Disclosure
+**Accepted.** Provide optional, repeatable offline tooltips for ordinary functions and short on-demand animations for complex functions and analytics. No mandatory tutorials. Animation format remains open.
+
+### D-044 — Forgiving UI
+**Accepted product direction.** Support correction, undo and recovery of accidentally deleted records. Soft deletion is a candidate; retention and permanent deletion rules remain open.
+
+### D-045 — Field First
+**Accepted.** Prioritize readable, high-contrast controls, large primary touch targets, one-handed use and minimal typing in outdoor conditions. Validate on devices.
+
+### D-046 — Save Now, Organize Later
+**Accepted.** Extend D-039: allow incomplete capture and later organization without unnecessary mandatory fields.
+
+### D-047 — Privacy First
+**Accepted.** Keep records private by default. Sharing and external AI processing require explicit user consent.
+
+### D-048 — Data Ownership
+**Accepted product requirement.** Provide recovery, backup, restore, migration and export paths independent of mandatory cloud services. Preserve original records and supported attachments. Exact formats, retention, backup destination and minimum v0.1 recovery scope remain open. Recovery after device loss requires an independently stored backup.
+
+### D-049 — Explainable AI
+**Accepted future direction.** Explain recommendations using supporting observations, sources and uncertainty; distinguish inference from facts. No predictive AI commitment for v0.1.
 
 ## Decision template
 

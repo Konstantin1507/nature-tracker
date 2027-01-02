@@ -34,3 +34,14 @@ v0.1 includes basic point, line and polygon capture and display, including neste
 - Preserve original user data and keep it independent of providers wherever practical.
 - Keep the first experience simple.
 - Build incrementally and leave room for extension without speculative infrastructure.
+
+- Old Nokia First: intuitive, minimal field workflows without mandatory training; reveal complexity only when needed.
+- Quick capture first; preserve spatial and temporal history for future retrospective analysis.
+
+## Voice and intelligence
+
+Voice is a planned alternative to manual capture. Basic offline recording in v0.1 remains open. Future processing should preserve originals, prefer local AI where feasible and keep cloud AI optional (D-041, D-042).
+
+## Product principles — D-043–D-049
+
+- Provide repeatable contextual help, forgiving field workflows, private-by-default records and user-controlled recovery. Explain future AI recommendations.

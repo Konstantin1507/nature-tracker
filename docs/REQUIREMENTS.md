@@ -24,8 +24,8 @@ Support basic creation, offline persistence and display of points, lines and pol
 
 ### Field usability and guidance
 
-- Provide skippable onboarding, contextual first-use hints and basic offline help; allow disabling and replaying guidance. Keep content localizable and non-blocking (D-038).
-- Aim for typical Place and Visit creation in two or three taps without mandatory text where practical. Use appropriate defaults, recent choices and activity context; allow later detail entry. Never fabricate missing coordinates or other facts (D-039).
+- Offer brief, optional onboarding, contextual first-use hints and basic offline help (D-038, D-043). Localize guidance and allow users to skip, disable or replay it. Keep capture available throughout.
+- Aim for two or three taps for typical offline Place and Visit creation (D-039, D-046). Drawing and permission flows may take more taps. Use sensible defaults, recent choices and activity context. Avoid mandatory text where practical and allow later detail entry. Never fabricate coordinates or other missing facts.
 
 ## Pending product decisions
 
@@ -73,8 +73,6 @@ These descriptions preserve product goals and options outside the approved basel
 - Link original photos, video and audio to Trips, Places, Tracks or Observations as appropriate. Keep recordings separate from searchable transcripts. See [media storage proposals](TECH_STACK.md#proposed-media-architecture).
 - Search transcripts by keyword, extract keywords and structured fields, and consider classifying observations by subject such as mushrooms, fishing, weather or terrain. Support semantic search and AI-assisted comparisons. Keep generated metadata distinguishable from user facts and never overwrite originals.
 
-- Future voice-assisted quick capture may create or enrich multiple candidate records from one note. Preserve original audio and capture-time metadata, support multilingual transcription and deferred processing, and allow review/correction before committing inferred facts. Prefer feasible local processing under D-033; never invent missing values (D-039).
-
 ### Exchange, continuity and privacy
 
 - Import and export GPX tracks and waypoints. Consider KML interchange and GeoJSON feature export. Preserve timestamps and waypoint metadata where supported.
@@ -97,3 +95,19 @@ These product directions do not add weather, media, tracks, motion detection, me
 ## External service cost constraint
 
 The MVP and free tier must not depend on paid third-party APIs. Exhausted quotas or unavailable providers must not prevent core local capture. Paid-tier integrations are optional future scope (D-033).
+
+## Usability and historical continuity
+
+- Apply Old Nokia First to the confirmed field workflow: minimal menus, discoverable actions, no mandatory training, and optional contextual guidance for complex functions.
+- Exact required fields and editing workflows for Places and Visits remain open.
+- Preserve dated Visit history. Future Observations and environmental history should support retrospective comparison without overwriting original facts. Advanced historical analytics remain deferred.
+
+## Voice-assisted capture and local AI
+
+D-041 and D-042 establish offline voice capture as a product direction, with later transcription and structured extraction. Prefer on-device processing where feasible; preserve originals and separate derived outputs. Cloud processing is optional and subject to consent and D-033. Basic voice recording in v0.1 remains open.
+
+For later voice-assisted entry (D-039, D-041), preserve original audio and available capture-time and location metadata. Support multilingual voice input and deferred transcription. Extract multiple candidate records from one note when warranted, including proposed updates to existing records. AI must never invent missing values. Require user review and allow corrections before saving any AI-generated structured data as journal facts.
+
+## Product principles — D-043–D-049
+
+D-043–D-049 are accepted product requirements: repeatable offline help, optional animations for complex analytics, correction and recovery of accidental deletions, field-friendly controls, later organization, private-by-default data, independent backup/restore/export and explainable recommendations. Detailed recovery and release scope remain open.

@@ -49,3 +49,15 @@ See [MVP scope](MVP_SCOPE.md) for the first field test and [Roadmap](ROADMAP.md)
 - **Deferred task:** durable request for missing external data, such as weather; not a user journal event.
 
 Activity type, environment (e.g. ice, shore, open water) and tracking profile should be independently configurable. A winter fishing outing may include walking between holes and stationary fishing. Offline capture precedes optional enrichment; preserve original records and source attribution for imported or derived data. Exact entity boundaries and SQL design remain open.
+
+## Product experience and differentiation
+
+Old Nokia First: rich capabilities behind a minimal, intuitive interface. Quick capture takes priority over optional detail entry. Nature Tracker is a spatial and temporal journal, not merely a GPS tracker: future historical comparisons may reveal changes in habitats, resources and findings across years. Different natural features may occupy overlapping areas. Advanced analysis is progressively disclosed and remains outside the confirmed v0.1 baseline. See D-038–D-040.
+
+## Voice-assisted interaction
+
+Voice is an alternative to manual quick capture. Prefer local AI where feasible, without making intelligent processing a prerequisite for saving original records (D-041, D-042).
+
+## Product principles — D-043–D-049
+
+D-043–D-049 extend Old Nokia First with repeatable contextual help, forgiving field workflows, later organization, privacy, user ownership and explainable analytics.

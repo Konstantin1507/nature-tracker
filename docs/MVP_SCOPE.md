@@ -8,7 +8,9 @@ Initialize the app, show a map and current GPS position, download and view offli
 
 D-034 extends the baseline to creation, persistence and display of points, lines and polygons, including nested and overlapping polygons. Basic drawing is required; advanced editing is deferred. Exact UX and geometry validation remain open.
 
-D-038 and D-039 add basic onboarding, contextual hints, offline help and quick capture for Places and Visits. Guidance can be skipped, disabled and replayed. Aim for two or three taps for typical simple records; geometry drawing and permission flows may require more. Advanced tutorials, voice-assisted capture, events and observations remain outside the baseline.
+Offer brief, skippable onboarding, contextual first-use hints and basic offline help (D-038, D-043). Keep guidance localized, non-blocking, replayable and easy to disable. Advanced tutorials, video guidance and new Event or Observation workflows remain outside v0.1.
+
+Aim for two or three taps for typical offline Place and Visit capture (D-039, D-046). Use sensible defaults, recent selections and activity context, avoid mandatory typing where practical and allow details later. Geometry drawing and permission flows may take more taps.
 
 ## Proposed field checks
 
@@ -47,7 +49,7 @@ Observations, authentication, cloud synchronization and multi-device support are
 
 ## Proposed later work
 
-- GPX/KML interchange, voice recording, transcription and AI-assisted analysis.
+- GPX/KML interchange, transcription and AI-assisted analysis.
 - Route-corridor downloads, advanced line and polygon editing, historical weather, advanced search, recorded-track return and complex multimode routing.
 
 Scheduling remains open. A full AI assistant, predictive fishing or mushroom recommendations and sophisticated GIS editing remain outside the initial release. See [Requirements](REQUIREMENTS.md) for future capabilities.
@@ -59,3 +61,15 @@ D-025–D-032 describe future capabilities or technical directions, not automati
 ## External service budget
 
 No required paid third-party APIs or automatic billable overages in v0.1. Optional enrichment must degrade gracefully (D-033).
+
+## Usability guardrails
+
+Apply D-038–D-040 to the existing baseline: intuitive navigation, minimal required input, and no mandatory training. Review these qualities during field testing. Advanced temporal visualization, predictive analytics and AI are not added to v0.1. Exact UX and required fields remain open.
+
+## Voice and AI scope clarification
+
+D-041 and D-042 are accepted directions, not scope expansion. Basic offline voice recording remains an open v0.1 decision; transcription, structured extraction and AI processing remain deferred beyond v0.1.
+
+## Product principles — D-043–D-049
+
+Apply field usability, minimal capture and privacy principles to the confirmed baseline. Data recovery is an accepted product requirement; minimum v0.1 undo, deleted-record recovery, backup/restore and export scope still needs explicit definition. Existing restart persistence remains mandatory. Advanced analytics and AI remain deferred.
